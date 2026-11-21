@@ -65,10 +65,28 @@ models:
       --mmproj G:/models/llama-models/ornith-ai/Ornith-1.5-35B-A3B-GGUF/mmproj-Ornith-1.5-35B-BF16.gguf
       --port ${PORT} -np 1 --flash-attn on --ctx-size 131072 --no-ui
       --temp 1.0 --top-p 0.95 --top-k 20
+  inkling-2-mini:
+    cmd: C:/Users/iainc/llama-cpp/llama-server.exe
+      --model G:/models/llama-models/unsloth/Inkling-2-Mini-GGUF/Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf
+      --mmproj G:/models/llama-models/unsloth/Inkling-2-Mini-GGUF/mmproj-F16.gguf
+      --model-draft G:/models/llama-models/unsloth/Inkling-2-Mini-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf
+      --port ${PORT} -np 1 --flash-attn on --ctx-size 262144 --no-ui
+      --spec-type draft-dspark --spec-draft-n-max 3 --n-gpu-layers-draft 99
+      --jinja
+      --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0
   qwen-3-8-27b-mtp:
     cmd: C:/Users/iainc/llama-cpp/llama-server.exe
       --model  G:/models/llama-models/unsloth/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q5_K_XL.gguf
       --mmproj G:/models/llama-models/unsloth/Qwen3.8-27B-GGUF/mmproj-F16.gguf
+      --port ${PORT} -np 1 --no-ui
+      --flash-attn on --ctx-size 131072 --n-gpu-layers all
+      --split-mode tensor --tensor-split 1.6,1 --fit off
+      --spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-sampling probabilistic
+      --temp 1.0 --top-p 0.95 --top-k 20 --presence-penalty 0.0
+  daisyrose-27b:
+    cmd: C:/Users/iainc/llama-cpp/llama-server.exe
+      --model  G:/models/llama-models/radixark/DaisyRose-27B-GGUF/DaisyRose-27B-Q5_K_M.gguf
+      --mmproj G:/models/llama-models/radixark/DaisyRose-27B-GGUF/mmproj-DaisyRose-27B-BF16.gguf
       --port ${PORT} -np 1 --no-ui
       --flash-attn on --ctx-size 131072 --n-gpu-layers all
       --split-mode tensor --tensor-split 1.6,1 --fit off
