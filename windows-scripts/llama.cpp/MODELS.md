@@ -40,6 +40,12 @@ hf download google/gemma-4-31B-it-qat-q4_0-gguf --local-dir /mnt/g/models/llama-
 hf download unsloth/Qwen3.8-27B-GGUF --local-dir /mnt/g/models/llama-models/unsloth/Qwen3.8-27B-GGUF --include "*mmproj-F16*" --include "*UD-Q5_K_XL*"
 ```
 
+## qwen-4-35b-a3b
+
+```sh
+hf download unsloth/Qwen4-35B-A3B-GGUF --local-dir /mnt/g/models/llama-models/unsloth/Qwen4-35B-A3B-GGUF --include "*mmproj-BF16*" --include "UD-Q5_K_XL/*"
+```
+
 ## DaisyRose 27B
 
 ```sh
@@ -86,6 +92,6 @@ Note: see https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/blob/main/Mainline_
 
 ```sh
 hf download unsloth/Inkling-2-Mini-GGUF --local-dir /mnt/g/models/llama-models/unsloth/Inkling-2-Mini-GGUF --include "Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file"
-hf download unsloth/Inkling-2-Mini-GGUF --local-dir /mnt/g/models/llama-models/unsloth/Inkling-2-Mini-GGUF --include "mmproj-F16*"
+hf download unsloth/Inkling-2-Mini-GGUF --local-dir /mnt/g/models/llama-models/unsloth/Inkling-2-Mini-GGUF --include "mmproj-BF16*"
 hf download unsloth/Inkling-2-Mini-GGUF --local-dir /mnt/g/models/llama-models/unsloth/Inkling-2-Mini-GGUF --include "dspark*"
 ```
