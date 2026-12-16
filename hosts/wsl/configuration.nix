@@ -134,4 +134,10 @@
     "root"
     "itcalde"
   ];
+
+  # 26.11: prune build logs in /nix/var/log/nix/drvs older than 7d — build
+  # issues surface immediately, a week keeps post-hoc debugging viable.
+  # The rule is a tmpfiles age entry: systemd-tmpfiles-clean deletes by mtime
+  # daily, so reading a log does not keep it alive.
+  nix.buildLogRetention = "7d";
 }
