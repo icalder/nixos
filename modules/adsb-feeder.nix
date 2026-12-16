@@ -165,15 +165,12 @@ in
 
       systemd.nspawn.adsbexchange = {
         enable = true;
-        execConfig = {
-          Boot = true;
-        };
-        networkConfig = {
-          VirtualEthernet = "no";
-        };
-        filesConfig = {
-          BindReadOnly = [ "/etc/resolv.conf:/etc/resolv.conf" ];
-        };
+        # 26.11 renamed execConfig/filesConfig/networkConfig to settings.*;
+        # the old names are mkRenamedOptionModule warnings that will become
+        # removal assertions, so move now.
+        settings.Exec.Boot = true;
+        settings.Network.VirtualEthernet = "no";
+        settings.Files.BindReadOnly = [ "/etc/resolv.conf:/etc/resolv.conf" ];
       };
 
       systemd.services."systemd-nspawn@adsbexchange" = {

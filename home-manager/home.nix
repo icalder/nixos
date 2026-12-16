@@ -191,13 +191,22 @@ in
   # /etc/containers/registries.conf and its registries.conf.d drop-ins for
   # rootless podman and skopeo. The in-cluster zot registry (k3s repo,
   # infra/zot-registry) serves plain HTTP on the LAN, so it must be listed here.
+  # Per-registry entries since home-manager release-26.11: the old
+  # registries.insecure/block lists are deprecated. They map to these entries
+  # with insecure/blocked = true, so the generated registries.conf is unchanged.
   services.podman.settings.registries.search = [
     "docker.io"
     "quay.io"
   ];
-  services.podman.settings.registries.insecure = [
-    "192.168.1.48:5000"
-    "192.168.1.51:5000"
+  services.podman.settings.registries.registry = [
+    {
+      location = "192.168.1.48:5000";
+      insecure = true;
+    }
+    {
+      location = "192.168.1.51:5000";
+      insecure = true;
+    }
   ];
 
   home.activation = {

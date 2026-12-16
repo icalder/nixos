@@ -1,8 +1,8 @@
 { stdenv, lib }:
 
 let
-  binaries = if stdenv.isAarch64 then "rpi_binaries" else "linux_binaries";
-  platform = if stdenv.isAarch64 then "arm64" else "i386";
+  binaries = if stdenv.hostPlatform.isAarch64 then "rpi_binaries" else "linux_binaries";
+  platform = if stdenv.hostPlatform.isAarch64 then "arm64" else "i386";
 in
 
 stdenv.mkDerivation rec {
@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
   src = fetchTarball {
     url = "https://repo-feed.flightradar24.com/${binaries}/fr24feed_${version}_${platform}.tgz";
     sha256 =
-      if stdenv.isAarch64 then
+      if stdenv.hostPlatform.isAarch64 then
         "sha256:06lpcbhzyq5z15bz5x6x0aiswscw39wqk32lan6ia6hmrjh5vyw3"
       else
         "sha256:1l4az6p51sm0g4l8vbvnr65y792lakwp4jmkihpsvrfg3a8inpg1";

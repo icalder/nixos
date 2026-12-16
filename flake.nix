@@ -13,19 +13,22 @@
 
   inputs = {
     # NixOS official package source
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
+    nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.11";
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs"; # Ensure consistent nixpkgs
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     #hello-world-server.url = "git+file:///home/itcalde/rust/hello-world-server";
-    hello-world-server.url = "github:icalder/hello-world-server";
+    hello-world-server = {
+      url = "github:icalder/hello-world-server";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     panaremote = {
       url = "github:icalder/panaremote";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -127,16 +127,19 @@ in
     # competes with everything else for the same bus.
     services.fstrim.enable = false;
 
-    services.journald.extraConfig = ''
-      SystemMaxUse=${config.sdCardTuning.journalBudget}
-      SystemKeepFree=512M
-      RuntimeMaxUse=32M
+    # Structured settings since 26.11: services.journald.extraConfig was
+    # removed (mkRemovedOptionModule) in favour of this attrset, which the
+    # module renders into the [Journal] section of journald.conf.
+    services.journald.settings.Journal = {
+      SystemMaxUse = config.sdCardTuning.journalBudget;
+      SystemKeepFree = "512M";
+      RuntimeMaxUse = "32M";
       # Bound a single journal file so vacuuming stays cheap on a slow card.
-      MaxFileSec=1week
+      MaxFileSec = "1week";
       # Sealing adds a hash chain per record, i.e. more writes and more CPU,
       # for a tamper-evidence guarantee that is worthless once the card itself
       # is the thing being trusted.
-      Seal=no
-    '';
+      Seal = "no";
+    };
   };
 }
