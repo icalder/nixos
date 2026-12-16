@@ -272,6 +272,7 @@
           ./hosts/opti/configuration.nix
           ./hosts/opti/changeip-update.nix
           ./modules/autoupgrade.nix
+          ./modules/k3s-data-cleanup.nix
           # Both inert while `networking.wireless.enable` is off, which it is on
           # this box. They are carried so that if a radio is ever added, the
           # regulatory hint and the link watchdog are already there rather than
@@ -300,6 +301,7 @@
       nixosConfigurations.rpi4-1 = mkPiSystem {
         modules = [
           ./hosts/rpi4-1/configuration.nix
+          ./modules/k3s-data-cleanup.nix
         ];
       };
 
