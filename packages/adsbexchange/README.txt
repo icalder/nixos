@@ -98,5 +98,30 @@ you trust that domain — pinning is not currently possible. If you don't want t
 run it, the equivalent flow is: clone feedclient separately, read the diff, and
 install the parts you trust.
 
+Keeping the Debian base up to date
+==================================
+
+The guest is intentionally not automated: root-only, no user accounts, no
+host-listening services, and all listeners are localhost — so there is no
+inbound surface to patch, and `apt upgrade` churn would just restart services
+you don't want churning. Keep it manual and occasional instead (a few times a
+year is sensible):
+
+  sudo machinectl shell adsbexchange
+  apt-get update && apt list --upgradable
+
+If anything comes up, apply it and restart the services:
+
+  apt-get upgrade -y
+  systemctl restart adsbexchange-feed adsbexchange-mlat adsbexchange-stats
+
+A full rebuild of the guest (deleting /var/lib/machines/adsbexchange and
+re-installing) refreshes the base image — do that when a major Debian release
+lands rather than chasing a point release inside the guest.
+
+Note this covers the Debian base only. The feed/MLAT binaries themselves track
+upstream via the Update procedure above — that is the freshness surface that
+matters; the Debian base does not need to churn with it.
+
 Host-side checks (from nixos-3a):
   systemctl is-active fr24feed dump1090-fa nginx systemd-nspawn@adsbexchange
