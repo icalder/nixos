@@ -59,5 +59,44 @@ then:
 
   adsbexchange-showurl
 
+Update procedure
+================
+
+Updates use the official upstream update script (same pattern as the install):
+
+  sudo machinectl shell adsbexchange
+  curl -L -o /tmp/axupdate.sh https://www.adsbexchange.com/feed-update.sh
+  sudo bash /tmp/axupdate.sh
+
+What it actually does:
+
+- re-fetches the feedclient repo and the readsb/mlat-client git trees, installs
+  the current upstream packages, then:
+  - reinstalls mlat-client only if the upstream hash changed, the venv's
+    mlat-client is broken (missing shebang), or the service is down — otherwise
+    it prints "mlat-client already installed, git hash: <hash>" and skips.
+  - rebuilds readsb only if the upstream hash changed, the installed
+    feed-adsbx fails its `-V` check, or the feed service is down — otherwise it
+    prints "Feed client already installed, git hash: <hash>" and skips.
+- runs `make` for readsb — the same pkg-config gap applies on trixie: install
+  pkg-config first. If the build fails, the script aborts and the feed service
+  keeps running the existing binary.
+- restarts and verifies both services — if feed or mlat (when enabled) isn't
+  active after the restart, the script prints the failure and aborts.
+
+Add the word `reinstall` as the first argument (e.g. `sudo bash /tmp/axupdate.sh reinstall`)
+to force a full rebuild of both components (skips the already-installed shortcuts) —
+useful after fixing a build environment or when a service is in an unknown state.
+
+Not covered by this procedure: the stats poster. adsbexchange-stats (json-status)
+is not self-updating and is not touched by feed-update.sh. To (re)install/update
+it, rerun the stats installer (https://adsbexchange.com/stats.sh).
+
+Trust note: this downloads and executes a script from adsbexchange.com with root
+privileges, exactly like the installer itself. The only lever you have is whether
+you trust that domain — pinning is not currently possible. If you don't want to
+run it, the equivalent flow is: clone feedclient separately, read the diff, and
+install the parts you trust.
+
 Host-side checks (from nixos-3a):
   systemctl is-active fr24feed dump1090-fa nginx systemd-nspawn@adsbexchange
