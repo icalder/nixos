@@ -14,14 +14,26 @@
 # recovery path when extraction goes wrong: k3s re-extracts a missing
 # payload on demand, so even rolling the nix generation back self-heals.
 #
-# k3s writes the symlink targets as absolute paths in some versions and bare
-# hashes in others -- the fleet's current relative targets are a manual
-# repair, not upstream behaviour -- so the script strips directory components
-# before comparing, and refuses to run at all unless `current` resolves to a
-# bare 64-char lowercase hash, the shape of a version payload. That same
-# filter excludes `cni`, the symlinks themselves, and `<hash>-tmp` staging
-# directories, so the cleanup can never touch anything k3s did not create as
-# a version payload.
+# The name filter is load-bearing, not belt-and-braces. On 2026-12-16 an
+# earlier unfiltered variant of this loop, run by hand while testing, deleted
+# everything in the data dir except the current payload -- including `cni/`,
+# the stable CNI plugin dir that containerd's `bin_dirs` points at. Both
+# nodes then silently refused every new pod sandbox ("failed to find plugin
+# flannel") for a day while staying Ready and keeping running pods alive.
+# Nothing re-creates that dir: upstream's extract() in cmd/k3s/main.go builds
+# `cni/` only when it unpacks a NEW payload and returns early whenever
+# `<hash>/bin/k3s` already exists, so the damage cannot self-heal until the
+# next k3s version bump. The 64-char-hex filter below makes the same mistake
+# structurally impossible.
+#
+# Upstream writes absolute symlink targets (extract() calls
+# os.Symlink with a joined-absolute path); the fleet's relative `current`
+# targets are leftovers of the manual repair above. The script strips
+# directory components before comparing so both shapes work, and refuses to
+# run at all unless `current` resolves to a bare 64-char lowercase hash, the
+# shape of a version payload. That same filter excludes `cni`, the symlinks
+# themselves, and `<hash>-tmp` staging directories, so the cleanup can never
+# touch anything k3s did not create as a version payload.
 #
 # Inert unless services.k3s is enabled, so importing it on a host that does
 # not run k3s is harmless.
