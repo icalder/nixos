@@ -30,11 +30,11 @@
         {
           default = pkgs.stdenv.mkDerivation rec {
             pname = "adsbexchange-fs";
-            version = "0.1.0-bookworm";
+            version = "0.1.0-trixie";
 
             src = pkgs.fetchurl {
               url = "https://github.com/icalder/adsbexchange/releases/download/v${version}/rootfs.tar.gz";
-              sha256 = "sha256:0f9492f4da7eee9e41cc3623f76884a55b572ae39f6d60432711f31ccbcacc30"; # Preserving user's hash
+              sha256 = "sha256:8cc79cefb23a89de0768abd68a0c302d500b2d476b6ef58c7ff5f33547ef7950";
             };
 
             dontUnpack = true;
